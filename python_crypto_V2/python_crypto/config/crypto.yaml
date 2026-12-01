@@ -1,0 +1,14 @@
+# s13 crypto.yaml — algorithm selection read by s13_config_driven.py
+hash:
+  primary: sha256          # [USED] read and fed to hashlib.new
+  integrity: sha3_512      # [USED] read and fed to hashlib.new
+  legacy: md5              # [UNUSED] parsed into the dict but never selected
+kdf:
+  algorithm: scrypt        # [USED] selects the scrypt branch
+  prf: sha512              # [UNUSED] only pbkdf2 reads a prf, scrypt ignores it
+cipher:
+  transformation: ChaCha20Poly1305   # [USED] routed to the AEAD factory
+  key_bits: 256            # [USED] key length for the cipher
+signature:
+  algorithm: Ed25519       # [UNUSED] key present but signing path not wired here
+checksum: crc32            # [FP] non-cryptographic checksum, not a crypto algorithm
