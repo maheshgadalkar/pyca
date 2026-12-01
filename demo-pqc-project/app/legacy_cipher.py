@@ -1,17 +1,17 @@
 """Legacy symmetric encryption (3DES, RC4) - disallowed by NIST SP 800-131A."""
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from cryptography.hazmat.decrepit.ciphers import algorithms as decrepit_algorithms
+import os
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
 
 
-def triple_des_encrypt(key: bytes, iv: bytes, data: bytes) -> bytes:
-    # 3DES (TripleDES) is legacy and disallowed for new systems.
-    cipher = Cipher(algorithms.TripleDES(key), modes.CBC(iv))
-    enc = cipher.encryptor()
-    return enc.update(data) + enc.finalize()
+def triple_des_encrypt(key: bytes, data: bytes) -> bytes:
+    # Remediated: 3DES replaced by AES-256-GCM (AEAD). key must be 32 bytes.
+    # Output format: nonce(12) || ciphertext || tag(16).
+    nonce = os.urandom(12)
+    return nonce + AESGCM(key).encrypt(nonce, data, None)
 
 
 def rc4_encrypt(key: bytes, data: bytes) -> bytes:
-    # RC4 (ARC4) is broken and must not be used.
-    cipher = Cipher(decrepit_algorithms.ARC4(key), mode=None)
-    enc = cipher.encryptor()
-    return enc.update(data) + enc.finalize()
+    # Remediated: RC4 replaced by ChaCha20-Poly1305 (AEAD). key must be 32 bytes.
+    # Output format: nonce(12) || ciphertext || tag(16).
+    nonce = os.urandom(12)
+    return nonce + ChaCha20Poly1305(key).encrypt(nonce, data, None)

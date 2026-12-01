@@ -1,18 +1,18 @@
-"""Hashing helpers using weak / deprecated digests (MD5, SHA-1)."""
+"""Hashing helpers using SHA-256 and HMAC-SHA-256."""
 import hashlib
 import hmac
 
 
 def file_checksum(data: bytes) -> str:
-    # MD5 is cryptographically broken (practical collisions).
-    return hashlib.md5(data).hexdigest()
+    # SHA-256 provides collision resistance for integrity digests.
+    return hashlib.sha256(data).hexdigest()
 
 
 def legacy_fingerprint(data: bytes) -> str:
-    # SHA-1 is deprecated (collision attacks).
-    return hashlib.sha1(data).hexdigest()
+    # SHA-256 replaces SHA-1 for fingerprints.
+    return hashlib.sha256(data).hexdigest()
 
 
 def sign_token(key: bytes, msg: bytes) -> str:
-    # HMAC-MD5 is weak and must be replaced.
-    return hmac.new(key, msg, hashlib.md5).hexdigest()
+    # HMAC-SHA-256 is used for message authentication.
+    return hmac.new(key, msg, hashlib.sha256).hexdigest()
