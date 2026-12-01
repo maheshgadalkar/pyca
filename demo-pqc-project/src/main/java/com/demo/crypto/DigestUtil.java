@@ -6,12 +6,12 @@ import java.security.MessageDigest;
 public class DigestUtil {
 
     public byte[] md5(byte[] data) throws Exception {
-        MessageDigest md = MessageDigest.getInstance("MD5"); // MD5 is broken
+        MessageDigest md = MessageDigest.getInstance("SHA-256"); // was MD5 (broken); now SHA-256
         return md.digest(data);
     }
 
     public byte[] sha1(byte[] data) throws Exception {
-        MessageDigest md = MessageDigest.getInstance("SHA-1"); // SHA-1 is deprecated
+        MessageDigest md = MessageDigest.getInstance("SHA-256"); // was SHA-1 (deprecated); now SHA-256
         return md.digest(data);
     }
 }
